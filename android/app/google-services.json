@@ -1,0 +1,203 @@
+{
+  "project_info": {
+    "project_number": "580193161080",
+    "project_id": "karaokay-778af",
+    "storage_bucket": "karaokay-778af.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580193161080:android:a8c1568a07b5320b73428d",
+        "android_client_info": {
+          "package_name": "com.karaoke.admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "580193161080-1kte69eopel4hu755oklb9ecd42gkjs8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "f16d954332ea5016e37439a273a2e7e1b55337b8"
+          }
+        },
+        {
+          "client_id": "580193161080-2siu9lc5f74ljss7t3vtam953vj707b3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "bc31df2c3f677dba8f1e4262c968381fb8944643"
+          }
+        },
+        {
+          "client_id": "580193161080-7o1f56vrioj7p9r7fkk7ejauvfs4vge4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "0b577fdf9d0baaa493bbf8e099c021e5e11e28ed"
+          }
+        },
+        {
+          "client_id": "580193161080-7u0jh9nrv6285kqfartep9i1ach9at82.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "edb256f384966cf8a7a6811d6f53e8ff999edbc2"
+          }
+        },
+        {
+          "client_id": "580193161080-8fiur3i43qqpa96s97vl5og1ps0k3lmh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "865b34a121abc7ce8f4acb137fd6f10d43de7972"
+          }
+        },
+        {
+          "client_id": "580193161080-a3en15dh9dlgip7fuq3vgi7m9imnr4p3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.admin",
+            "certificate_hash": "4260fffad6da0bacb531ab265725d3ed1a905212"
+          }
+        },
+        {
+          "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwnG8Jxinsw2Yn_gGem-7UK9A6rbkgheU"
+        },
+        {
+          "current_key": "AIzaSyBWjJFGne9vYWTXHH9faWUp5RL8Nn9pYE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580193161080:android:28c47f0d8d18509873428d",
+        "android_client_info": {
+          "package_name": "com.karaoke.remote"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwnG8Jxinsw2Yn_gGem-7UK9A6rbkgheU"
+        },
+        {
+          "current_key": "AIzaSyBWjJFGne9vYWTXHH9faWUp5RL8Nn9pYE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580193161080:android:b5efe3170356955c73428d",
+        "android_client_info": {
+          "package_name": "com.karaokeapp.karaokay"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "580193161080-2062qodkckge1rp7jcbs1c0acatop5u6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "bc31df2c3f677dba8f1e4262c968381fb8944643"
+          }
+        },
+        {
+          "client_id": "580193161080-5ormjkj1kmsnmc34n69uscurd8q8t4ii.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "865b34a121abc7ce8f4acb137fd6f10d43de7972"
+          }
+        },
+        {
+          "client_id": "580193161080-bnpu315b104h2ndtc8oqkebtbqeothqt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "0b577fdf9d0baaa493bbf8e099c021e5e11e28ed"
+          }
+        },
+        {
+          "client_id": "580193161080-fgas6gd1uaq2pd9nrhgmtcukb2s3macp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "edb256f384966cf8a7a6811d6f53e8ff999edbc2"
+          }
+        },
+        {
+          "client_id": "580193161080-j8sbvitr6e6md3b96st83ng6unt450g0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "637675eb403272a218dbf2a783bb702a0e627664"
+          }
+        },
+        {
+          "client_id": "580193161080-npco865pai6185irejcoj9mcjfm0odka.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaokeapp.karaokay",
+            "certificate_hash": "f16d954332ea5016e37439a273a2e7e1b55337b8"
+          }
+        },
+        {
+          "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwnG8Jxinsw2Yn_gGem-7UK9A6rbkgheU"
+        },
+        {
+          "current_key": "AIzaSyBWjJFGne9vYWTXHH9faWUp5RL8Nn9pYE4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      },
+      "admob_app_id": "ca-app-pub-5578266645515713~8690989797"
+    }
+  ],
+  "configuration_version": "1"
+}

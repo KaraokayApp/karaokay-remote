@@ -83,15 +83,22 @@ class ConnectGateView extends StatelessWidget {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
               final id = controller.text.trim();
-              if (id.isNotEmpty) {
-                context.read<SettingsViewModel>().connectKaraoke(id);
-                Navigator.pop(ctx);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Successfully connected to Karaoke!')),
-                );
-              }
+              if (id.isEmpty) return;
+              Navigator.pop(ctx);
+              final vm = context.read<SettingsViewModel>();
+              final connected = await vm.connectKaraoke(id);
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    connected
+                        ? 'Connected to Karaoke!'
+                        : (vm.pairingError ?? 'Connection failed.'),
+                  ),
+                ),
+              );
             },
             child: const Text('Connect'),
           ),
@@ -107,9 +114,17 @@ class ConnectGateView extends StatelessWidget {
     );
 
     if (scannedId != null && scannedId.isNotEmpty && context.mounted) {
-      context.read<SettingsViewModel>().connectKaraoke(scannedId);
+      final vm = context.read<SettingsViewModel>();
+      final connected = await vm.connectKaraoke(scannedId);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Connected Karaoke ID: $scannedId')),
+        SnackBar(
+          content: Text(
+            connected
+                ? 'Connected Karaoke ID: $scannedId'
+                : (vm.pairingError ?? 'Connection failed.'),
+          ),
+        ),
       );
     }
   }

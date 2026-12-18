@@ -1,74 +1,72 @@
-class SongItem {
+import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../core/utils/duration_formatter.dart';
+
+class QueueItem {
+  final String queueItemId;
   final String videoId;
   final String title;
   final String channelTitle;
+  final String channelId;
   final String artist;
-  final String channelUrl;
   final String thumbnailUrl;
   final String duration;
+  final String durationDisplay;
+  final String addedBy;
+  final String addedByName;
+  final String source;
+  final String status;
+  final int queueOrder;
   final DateTime? addedAt;
 
-  const SongItem({
+  const QueueItem({
+    required this.queueItemId,
     required this.videoId,
     required this.title,
     required this.channelTitle,
+    required this.channelId,
     required this.artist,
-    required this.channelUrl,
     required this.thumbnailUrl,
     required this.duration,
+    required this.durationDisplay,
+    required this.addedBy,
+    required this.addedByName,
+    required this.source,
+    required this.status,
+    required this.queueOrder,
     this.addedAt,
   });
 
-  factory SongItem.fromMap(Map<String, dynamic> map, String videoId) {
-    return SongItem(
-      videoId: videoId,
-      title: map['title'] ?? '',
-      channelTitle: map['channelTitle'] ?? '',
-      artist: map['artist'] ?? '',
-      channelUrl: map['channelUrl'] ?? '',
-      thumbnailUrl: map['thumbnailUrl'] ?? '',
-      duration: map['duration'] ?? '',
-      addedAt: map['addedAt'] != null
-          ? DateTime.tryParse(map['addedAt'].toString())
-          : null,
+  bool get isPlaying => status == 'playing';
+
+  factory QueueItem.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
+    final data = doc.data() ?? {};
+    final duration = data['duration']?.toString() ?? 'PT0S';
+    return QueueItem(
+      queueItemId: data['queueItemId']?.toString() ?? doc.id,
+      videoId: data['videoId']?.toString() ?? doc.id,
+      title: data['title']?.toString() ?? '',
+      channelTitle: data['channelTitle']?.toString() ?? '',
+      channelId: data['channelId']?.toString() ?? '',
+      artist: data['artist']?.toString() ?? '',
+      thumbnailUrl: data['thumbnails']?.toString() ??
+          data['thumbnailUrl']?.toString() ??
+          '',
+      duration: duration,
+      durationDisplay: data['durationDisplay']?.toString() ??
+          DurationFormatter.formatIso(duration),
+      addedBy: data['addedBy']?.toString() ?? '',
+      addedByName: data['addedByName']?.toString() ?? '',
+      source: data['source']?.toString() ?? '',
+      status: data['status']?.toString() ?? 'queued',
+      queueOrder: (data['queueOrder'] as num?)?.toInt() ?? 0,
+      addedAt: _toDateTime(data['addedAt']),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'videoId': videoId,
-      'title': title,
-      'channelTitle': channelTitle,
-      'artist': artist,
-      'channelUrl': channelUrl,
-      'thumbnailUrl': thumbnailUrl,
-      'duration': duration,
-      if (addedAt != null) 'addedAt': addedAt!.toIso8601String(),
-    };
-  }
-
-  SongItem copyWith({
-    String? videoId,
-    String? title,
-    String? channelTitle,
-    String? artist,
-    String? channelUrl,
-    String? thumbnailUrl,
-    String? duration,
-    DateTime? addedAt,
-  }) {
-    return SongItem(
-      videoId: videoId ?? this.videoId,
-      title: title ?? this.title,
-      channelTitle: channelTitle ?? this.channelTitle,
-      artist: artist ?? this.artist,
-      channelUrl: channelUrl ?? this.channelUrl,
-      thumbnailUrl: thumbnailUrl ?? this.thumbnailUrl,
-      duration: duration ?? this.duration,
-      addedAt: addedAt ?? this.addedAt,
-    );
+  static DateTime? _toDateTime(dynamic value) {
+    if (value is Timestamp) return value.toDate();
+    if (value is DateTime) return value;
+    if (value is String) return DateTime.tryParse(value);
+    return null;
   }
 }
-
-// Alias QueueItem to SongItem for backward compatibility if needed
-typedef QueueItem = SongItem;

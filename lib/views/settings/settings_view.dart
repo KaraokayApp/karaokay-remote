@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -49,15 +51,22 @@ class SettingsView extends StatelessWidget {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
               final id = controller.text.trim();
-              if (id.isNotEmpty) {
-                context.read<SettingsViewModel>().connectKaraoke(id);
-                Navigator.pop(ctx);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Connected to Karaoke ID!')),
-                );
-              }
+              if (id.isEmpty) return;
+              Navigator.pop(ctx);
+              final vm = context.read<SettingsViewModel>();
+              final connected = await vm.connectKaraoke(id);
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    connected
+                        ? 'Connected to Karaoke ID!'
+                        : (vm.pairingError ?? 'Connection failed.'),
+                  ),
+                ),
+              );
             },
             child: const Text('Connect'),
           ),
@@ -73,9 +82,17 @@ class SettingsView extends StatelessWidget {
     );
 
     if (scannedId != null && scannedId.isNotEmpty && context.mounted) {
-      context.read<SettingsViewModel>().connectKaraoke(scannedId);
+      final vm = context.read<SettingsViewModel>();
+      final connected = await vm.connectKaraoke(scannedId);
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Scanned & Connected Karaoke ID: $scannedId')),
+        SnackBar(
+          content: Text(
+            connected
+                ? 'Scanned & Connected Karaoke ID: $scannedId'
+                : (vm.pairingError ?? 'Connection failed.'),
+          ),
+        ),
       );
     }
   }
@@ -293,6 +310,8 @@ class SettingsView extends StatelessWidget {
                                     fontFamily: 'monospace',
                                   ),
                                 ),
+                                const SizedBox(height: 8),
+                                const _RemoteNameField(),
                               ],
                             ),
                           ),
@@ -396,6 +415,53 @@ class _SettingsHeader extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary,
         ),
       ),
+    );
+  }
+}
+
+class _RemoteNameField extends StatefulWidget {
+  const _RemoteNameField();
+
+  @override
+  State<_RemoteNameField> createState() => _RemoteNameFieldState();
+}
+
+class _RemoteNameFieldState extends State<_RemoteNameField> {
+  late final TextEditingController _controller;
+  Timer? _debounce;
+
+  @override
+  void initState() {
+    super.initState();
+    final vm = context.read<SettingsViewModel>();
+    _controller = TextEditingController(
+      text: vm.userName == 'Remote User' ? '' : vm.userName,
+    );
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _controller,
+      decoration: const InputDecoration(
+        labelText: 'Remote name',
+        hintText: 'Shown to the host',
+        isDense: true,
+        border: OutlineInputBorder(),
+      ),
+      onChanged: (value) {
+        _debounce?.cancel();
+        _debounce = Timer(const Duration(milliseconds: 500), () {
+          context.read<SettingsViewModel>().updateRemoteName(value);
+        });
+      },
     );
   }
 }

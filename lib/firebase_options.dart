@@ -49,7 +49,7 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions android = FirebaseOptions(
+  static final FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDwnG8Jxinsw2Yn_gGem-7UK9A6rbkgheU',
     appId: '1:580193161080:android:28c47f0d8d18509873428d',
     messagingSenderId: '580193161080',
@@ -57,7 +57,7 @@ class DefaultFirebaseOptions {
     storageBucket: 'karaokay-778af.firebasestorage.app',
   );
 
-  static const FirebaseOptions ios = FirebaseOptions(
+  static FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyB4a3HDLqFkNS7KiK69HA084vQ7_yJd8zo',
     appId: '1:580193161080:ios:2c7c3bea78447d5c73428d',
     messagingSenderId: '580193161080',

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../data/models/queue_item.dart';
+import '../data/models/song_item.dart';
 
 class SongBrowseCard extends StatelessWidget {
   final SongItem song;
@@ -55,7 +55,9 @@ class SongBrowseCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
-                            song.duration,
+                            song.durationDisplay.isNotEmpty
+                                ? song.durationDisplay
+                                : song.duration,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 10,

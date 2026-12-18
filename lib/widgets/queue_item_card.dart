@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+
 import '../data/models/queue_item.dart';
 
 class QueueItemCard extends StatelessWidget {
   final QueueItem item;
   final int index;
+  final bool isOwner;
   final VoidCallback? onDelete;
+  final VoidCallback? onSkip;
 
   const QueueItemCard({
     super.key,
     required this.item,
     required this.index,
+    required this.isOwner,
     this.onDelete,
+    this.onSkip,
   });
 
   @override
@@ -25,30 +30,32 @@ class QueueItemCard extends StatelessWidget {
         padding: const EdgeInsets.all(10.0),
         child: Row(
           children: [
-            // Queue Index Badge
             Container(
               width: 28,
               height: 28,
               decoration: BoxDecoration(
-                color: index == 0
+                color: item.isPlaying
                     ? theme.colorScheme.primary
                     : (isDark ? const Color(0xFF2D2D42) : Colors.grey.shade300),
                 shape: BoxShape.circle,
               ),
               child: Center(
-                child: Text(
-                  '${index + 1}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: index == 0 ? Colors.white : theme.textTheme.bodyMedium?.color,
-                  ),
-                ),
+                child: item.isPlaying
+                    ? const Icon(Icons.play_arrow_rounded,
+                        size: 18, color: Colors.white)
+                    : Text(
+                        '${index + 1}',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: item.isPlaying
+                              ? Colors.white
+                              : theme.textTheme.bodyMedium?.color,
+                        ),
+                      ),
               ),
             ),
             const SizedBox(width: 12),
-
-            // Video Thumbnail
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: SizedBox(
@@ -57,41 +64,48 @@ class QueueItemCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.network(
-                      item.thumbnailUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        color: Colors.purple.shade900,
-                        child: const Icon(Icons.music_note, color: Colors.white),
-                      ),
-                    ),
-                    // Video Duration Overlay Badge
-                    Positioned(
-                      right: 4,
-                      bottom: 4,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.75),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          item.duration,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                    item.thumbnailUrl.isNotEmpty
+                        ? Image.network(
+                            item.thumbnailUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                              color: Colors.purple.shade900,
+                              child: const Icon(Icons.music_note,
+                                  color: Colors.white),
+                            ),
+                          )
+                        : Container(
+                            color: Colors.purple.shade900,
+                            child: const Icon(Icons.music_note,
+                                color: Colors.white),
+                          ),
+                    if (item.durationDisplay.isNotEmpty)
+                      Positioned(
+                        right: 4,
+                        bottom: 4,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.75),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            item.durationDisplay,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
             ),
             const SizedBox(width: 12),
-
-            // Song Info (Title & Channel)
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,21 +137,42 @@ class QueueItemCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 12,
-                            color: isDark ? const Color(0xFFA0A0B2) : Colors.grey.shade600,
+                            color: isDark
+                                ? const Color(0xFFA0A0B2)
+                                : Colors.grey.shade600,
                           ),
                         ),
                       ),
                     ],
                   ),
+                  if (item.addedByName.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        'Added by ${item.addedByName}',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark
+                              ? const Color(0xFF7A7A92)
+                              : Colors.grey.shade500,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),
-
-            // More Options / Delete Action
+            if (onSkip != null)
+              IconButton(
+                icon: const Icon(Icons.skip_next_rounded, size: 22),
+                color: Colors.orangeAccent,
+                tooltip: 'Skip',
+                onPressed: onSkip,
+              ),
             if (onDelete != null)
               IconButton(
                 icon: const Icon(Icons.delete_outline_rounded, size: 20),
                 color: Colors.redAccent.shade100,
+                tooltip: 'Remove',
                 onPressed: onDelete,
               ),
           ],

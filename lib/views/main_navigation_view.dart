@@ -4,7 +4,7 @@ import '../viewmodels/settings_viewmodel.dart';
 import '../widgets/custom_bottom_nav_bar.dart';
 import 'gate/connect_gate_view.dart';
 import 'queue/queue_view.dart';
-import 'browse/browse_view.dart';
+import 'search/search_view.dart';
 import 'settings/settings_view.dart';
 
 class MainNavigationView extends StatefulWidget {

@@ -80,6 +80,13 @@
             {
               "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "580193161080-n0bnolj5vb2d9e7o2gc1d5gl4kjk1g6h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.karaoke.remote"
+              }
             }
           ]
         }
@@ -93,6 +100,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "580193161080-uiq5n8vm72prh3onvagff5mem1h1gb7m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.karaoke.remote",
+            "certificate_hash": "f16d954332ea5016e37439a273a2e7e1b55337b8"
+          }
+        },
         {
           "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
           "client_type": 3
@@ -112,6 +127,13 @@
             {
               "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "580193161080-n0bnolj5vb2d9e7o2gc1d5gl4kjk1g6h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.karaoke.remote"
+              }
             }
           ]
         }
@@ -192,6 +214,13 @@
             {
               "client_id": "580193161080-p071fndcjn3nvpmopl537oil6hht1f7g.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "580193161080-n0bnolj5vb2d9e7o2gc1d5gl4kjk1g6h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.karaoke.remote"
+              }
             }
           ]
         }

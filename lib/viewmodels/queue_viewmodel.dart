@@ -1,116 +1,113 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+
 import '../data/models/queue_item.dart';
-import '../data/repositories/queue_repository.dart';
+import '../data/models/song_item.dart';
+import '../data/repositories/firestore_queue_repository.dart';
+import '../data/services/remote_session.dart';
 
 class QueueViewModel extends ChangeNotifier {
-  final QueueRepository _repository = QueueRepository();
+  final RemoteSession _session = RemoteSession.instance;
+
+  FirestoreQueueRepository? _repository;
+  StreamSubscription<List<QueueItem>>? _subscription;
 
   List<QueueItem> _items = [];
-  List<SongItem> _songs = [];
-  bool _isBrowseMode = false;
   bool _isLoading = false;
-  bool _isSongsLoading = false;
   String? _errorMessage;
-  String? _songsErrorMessage;
-
-  List<QueueItem> get items => _items;
-  List<SongItem> get songs => _songs;
-  bool get isBrowseMode => _isBrowseMode;
-  bool get isLoading => _isLoading;
-  bool get isSongsLoading => _isSongsLoading;
-  String? get errorMessage => _errorMessage;
-  String? get songsErrorMessage => _songsErrorMessage;
 
   QueueViewModel() {
-    loadQueue();
+    _session.addListener(_onSessionChanged);
+    _onSessionChanged();
   }
+
+  List<QueueItem> get items => _items;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
+  String? get hostUid => _session.hostUid;
+  String? get currentUid => _session.remoteUid;
+  String get remoteName => _session.remoteName;
+  bool get isConnected => _session.isConnected;
+
+  bool isOwner(QueueItem item) => item.addedBy == currentUid;
 
   bool isSongInQueue(String videoId) {
     return _items.any((item) => item.videoId == videoId);
   }
 
-  Future<void> toggleBrowseMode() async {
-    _isBrowseMode = !_isBrowseMode;
-    notifyListeners();
-
-    if (_isBrowseMode && _songs.isEmpty && !_isSongsLoading) {
-      await loadSongs();
+  void _onSessionChanged() {
+    final hostUid = _session.hostUid;
+    if (hostUid == null || hostUid.isEmpty) {
+      _disposeRepository();
+      _items = [];
+      _errorMessage = null;
+      notifyListeners();
+      return;
     }
+
+    if (_repository?.hostUid != hostUid) {
+      _disposeRepository();
+      _repository = FirestoreQueueRepository(hostUid: hostUid);
+      _subscribe();
+    }
+    notifyListeners();
   }
 
-  Future<void> loadQueue() async {
+  void _subscribe() {
+    _subscription?.cancel();
+    final repo = _repository;
+    if (repo == null) return;
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
-
-    try {
-      _items = await _repository.fetchQueueItems();
-    } catch (e) {
-      _errorMessage = 'Failed to load queue items: $e';
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
-  Future<void> loadSongs() async {
-    _isSongsLoading = true;
-    _songsErrorMessage = null;
-    notifyListeners();
-
-    try {
-      _songs = await _repository.fetchSongs();
-    } catch (e) {
-      _songsErrorMessage = 'Failed to load songs: $e';
-    } finally {
-      _isSongsLoading = false;
-      notifyListeners();
-    }
-  }
-
-  /// Adds a song selected from the Browse display (`songs/{videoId}`)
-  /// into the user's queue (`users/{documentId}/queue/{videoId}`).
-  /// Returns `false` if the `videoId` is already queued.
-  bool addSongToQueue(SongItem song) {
-    if (isSongInQueue(song.videoId)) {
-      return false;
-    }
-
-    _items.add(song.copyWith(addedAt: DateTime.now()));
-    notifyListeners();
-    return true;
-  }
-
-  void addDummyItem(
-    String title,
-    String channelTitle,
-    String duration, {
-    String artist = '',
-  }) {
-    final timestamp = DateTime.now().millisecondsSinceEpoch;
-    final newItem = QueueItem(
-      videoId: 'dummy_$timestamp',
-      title: title,
-      channelTitle: channelTitle,
-      artist: artist,
-      channelUrl: '',
-      thumbnailUrl: 'https://picsum.photos/seed/$timestamp/300/200',
-      duration: duration,
-      addedAt: DateTime.now(),
+    _subscription = repo.watchQueue().listen(
+      (items) {
+        _items = items;
+        _isLoading = false;
+        _errorMessage = null;
+        notifyListeners();
+      },
+      onError: (e) {
+        _isLoading = false;
+        _errorMessage = 'Failed to load queue: $e';
+        notifyListeners();
+      },
     );
-    _items.add(newItem);
-    notifyListeners();
   }
 
-  void removeItem(String videoId) {
-    _items.removeWhere((item) => item.videoId == videoId);
-    notifyListeners();
+  Future<void> refresh() async {
+    _subscribe();
   }
 
-  void reorderItems(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex -= 1;
-    final item = _items.removeAt(oldIndex);
-    _items.insert(newIndex, item);
-    notifyListeners();
+  Future<void> addSong(SongItem song) async {
+    final repo = _repository;
+    if (repo == null) throw StateError('Not connected to a host.');
+    await repo.addSong(song, remoteName: _session.remoteName);
+  }
+
+  Future<void> deleteItem(QueueItem item) async {
+    final repo = _repository;
+    if (repo == null) throw StateError('Not connected to a host.');
+    await repo.deleteItem(item);
+  }
+
+  Future<void> skipItem(QueueItem item) async {
+    final repo = _repository;
+    if (repo == null) throw StateError('Not connected to a host.');
+    await repo.skipItem(item, remoteName: _session.remoteName);
+  }
+
+  void _disposeRepository() {
+    _subscription?.cancel();
+    _subscription = null;
+    _repository = null;
+  }
+
+  @override
+  void dispose() {
+    _session.removeListener(_onSessionChanged);
+    _disposeRepository();
+    super.dispose();
   }
 }
